@@ -85,3 +85,60 @@ ssh ubuntu@192.168.18.121
 ![open_ssh_service](Images/day3_open_ssh_service.png)
 
 ## Linux Fundamentals
+### Operating System
+- A layer of software required to manage varied components of user components.
+- Linux is a free, open-source, Unix-like operating system kernel that powers operating systems (distributions) such as Ubuntu, Linux Mint, Debian, Fedora, Arch Linux, and Kali Linux.
+
+### Linux/Unix Principles
+- Everything is a file including hardware.
+- Configuration files are in text form.
+- Avoid use of GUI.
+- Small single purpose program.
+- Small programs can be combined to perform complex task.
+
+### Open Source Softwares
+- Any software that satisfies following criteria are open source software.
+  - Source code can be download freely.
+  - Source code can be studied and modified freely.
+  - Source code can be redistributed without any need of approval.
+  - E.g. Linux, Apache, Mysql, PHP, Perl, Python, Prometheus, Graphana, etc.
+
+### Why Linux?
+- Opensource
+- Community support
+- Support wide variety of hardware
+- customization
+- Most servers run on linux
+- Automation
+- Security
+
+### Linux Architecture
+
+![Linux_architecture](Images/day3_linux_architecture.png)
+
+
+### Linux Terminology
+- Kernel
+- Distribution
+- Boot Loader
+- Service
+- File System
+- X Windows System
+- Desktop Environment
+- Command line
+
+
+### Linux File System Hierarchy (Home Reading)
+
+The **Linux File Hierarchy** Structure or the **Filesystem Hierarchy Standard (FHS)** defines the **directory structure** and directory contents in Unix-like operating systems.
+
+It is maintained by the **Linux Foundation.**
+
+- In the FHS, all files and directories appear under the root directory `/`, even if they are stored on different physical or virtual devices.
+- Some of these directories only exist on a particular system if certain subsystems, such as the `X Window System` are installed.
+- Most of these directories exist in all UNIX operating systems and are generally used in much the same way.
+- However, the descriptions here are those used specifically for the FHS and are not considered **authoritative** for platforms other than **Linux.**
+
+
+![Linux_file_system_hierarchy](Images/day3_linux_file_system.png)
+
