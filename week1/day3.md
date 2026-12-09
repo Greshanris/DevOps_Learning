@@ -139,6 +139,4 @@ It is maintained by the **Linux Foundation.**
 - Most of these directories exist in all UNIX operating systems and are generally used in much the same way.
 - However, the descriptions here are those used specifically for the FHS and are not considered **authoritative** for platforms other than **Linux.**
 
-
 ![Linux_file_system_hierarchy](Images/day3_linux_file_system.png)
-
