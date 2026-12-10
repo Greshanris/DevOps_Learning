@@ -149,4 +149,40 @@
 
 - `d2e` removes two words to the right of the cursor.
 
-#### Repeating the previous comman
+#### Repeating the previous command
+- Press `.`
+
+#### Undo the changes
+- `u` to undo last change(word)
+- `shift + u` undo last change(Sentence)
+- `ctrl + r` to redo
+
+#### Copy and Paste
+- `yy` to copy a line
+- `nyy` to copy n lines
+- `p` to paste a line below
+- `shift + p` to paste a line above.
+
+#### Visual Mode
+
+Visual mode is the another mode of VIM editor.
+In this mode, we can select text using the movement keys before deciding any actions.
+
+- Go to visual mode by pressing `v`.
+- Select word with `e`.
+- Then, we can ermove it by pressing `d`.
+
+#### Extended (colon mode)
+
+- `ESC + :w` to save 
+- `ESC + :q` to quit
+- `ESC + wq` to save and quit
+- `ESC + w!` to save forcefully
+- `ESC + q!` to quit forcefully
+- `ESC + wq!` to save and quit forcefully
+- `ESC + :x` to save and quit
+- `ESC + :2o(n)` to go to line no 2o or n
+- `ESC + :se nu` set line number
+- `ESC + :se nonu` Remove line number
+- `/` search word in a file
+- `:help` for vim help
