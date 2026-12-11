@@ -20,3 +20,5 @@
 5. "Try or install ubuntu", navigate using tab and enter, select english, and default configuration, and name the server and passwords, select openssh server, and done.
 
 ### Installed System Screenshot
+
+![day2_0](Images/day2_0.png)
