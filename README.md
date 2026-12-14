@@ -2,6 +2,13 @@
 
 This repository contains the learning of DevOps concept and its implementation from Week 1 in TechAxis DevOps Training Centre.
 
+- [DevOps\_Learning](#devops_learning)
+  - [Week 1](#week-1)
+    - [Week 1 Overview](#week-1-overview)
+  - [Week 2](#week-2)
+
+
+
 ## Week 1
 
 ### Week 1 Overview
