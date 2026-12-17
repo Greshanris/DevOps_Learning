@@ -55,6 +55,50 @@
 
 ### Sticky Notes
 
+If a sticky bit is set on a directory then only the owner can delete their own file/directory.
+```
+sudo groupadd admin
+sudo groupadd itops
+sudo adduser surya
+sudo adduser rabindra
+sudo adduser pankaj
+```
+
+![day4_6](Images/day4_6.png)
+
+![day4_7](Images/day4_7.png)
+
+```
+usermod -aG admin surya
+usermod -aG admin rabindra
+usermod -aG admin pankajj
+```
+
+![day4_8](Images/day4_8.png)
+
+```
+ls -ld /root/
+mkdir shareddir
+ls -ld shareddir/
+chgrp admin shareddir
+ls -ld shareddir/
+```
+
+![day4_9](Images/day4_9.png)
+
+```
+chmod g+w shareddir
+ls -ld shareddir/
+ls -ld /root/
+chmod o+rwx /root/
+su - surya
+cd /root/shareddir
+```
+
+![day4_10](Images/day4_10.png)
+
+
+
 ### SUID
 
 ### SGID
