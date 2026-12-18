@@ -27,12 +27,153 @@ So, `tar` is putting multiple items into one box. `gzip` is making that box smal
 
 ![day5_3](Images/day5_3.png)
 
+### Practicing tar for archving
+1. Creating directory named `archive_lab`, and changing directory to it.
+```
+mkdir archive_lab
+cd archive_lab
+```
+
+![day5_4](Images/day5_4.png)
+
+2. Creating some files inside the directory. but before make `testdir`, and `testdir2`.
+
+```
+mkdir testdir1 testdir2
+
+touch testdir1/file1.txt
+touch testdir1/file2.txt
+touch testdir1/file3.txt
+
+touch testdir2/documents.txt
+touch testdir2/notes.txt
+```
+
+![day5_5](Images/day5_5.png)
+
+3. Writing down content in each file.
+
+```
+ubuntu@ubuntu-server:~/archive_lab$ echo "first file content" > testdir1/file1.txt 
+ubuntu@ubuntu-server:~/archive_lab$ echo "seccond file content" > testdir1/file2.txt 
+ubuntu@ubuntu-server:~/archive_lab$ echo "third file content for tar archiving utility" > testdir1/file3.txt
+ubuntu@ubuntu-server:~/archive_lab$ echo "Sample document" > testdir2/documents.txt 
+ubuntu@ubuntu-server:~/archive_lab$ echo "for linux notes" > testdir2/notes.txt 
+```
+
+![day5_6](Images/day5_6.png)
+
+4. Inspecting the directory with `tree` command.
+
+![day5_7](Images/day5_7.png)
+
+5. Now, creating and archive using `tar -cvf testdir1.tar testdir1`. Tar combines files and directories into a single archive. By default, it does not compress them.
+
+```
+tar -cvf testdir1.tar testdir1
+```
+
+Here,
+- - `tar` is archive utility
+- - `-c` is creating a new archive
+- - `-v` is Verbose meaning displaying files being processed.
+- - `-f` specifying archive filename.
+- - `testdir1.tar` is name of archive.
+- - `testdir1` is directory to archive.
+
+![day5_8](Images/day5_8.png)
+
+![day5_9](Images/day5_9.png)
+
+6. Inspecting the archive with `tar -tvf testdir1.tar` where `-t` means listing the archive contents.
+
+![day5_10](Images/day5_10.png)
+
+7. Extracting the archive into a separate directory so that we do not overwrite our original files, using
+
+```
+mkdir extracted_tar
+tar -xvf testdir1.tar -C extracted_tar
+```
+Here, 
+- - `-x` means extract archive.
+- - `-v` means displaying extracted files
+- - `-f` means specifying archive filename
+- - `-C` means extract into the specified directory
+
+![day5_11](Images/day5_11.png)
+
+### Practicing GZIP for compressing files
+
+1. `GZIP` is a compression utility. It reduces the size of a file. So, unlike tar, `GZIP` normally compresses an individual file rather than combining multiple files into one archive.
+
+2. Let's copy one of our own files, and check file size
+
+```
+cp testdir1/file1.txt file1.txt
+ls -lh
+```
+
+![day5_12](Images/day5_12.png)
+
+3. Compress it using `gzip file1.txt` and check file size again `ls -lh`. We see `file1.txt` is replaced by `file1.txt.gz`. So, GZIP normally removes the original file after successful compression.
+
+```
+gzip file1.txt
+ls -lh
+```
+
+![day5_13](Images/day5_13.png)
+
+4. Decompressing the file using the command `gunzip file1.txt.gz` or `gunzip -d file1.txt.gz`
+
+![day5_14](Images/day5_14.png)
+
+### praticing tar + gzip together
+
+1. We can archive an entire directory, and compress it simultaneously, where we could use command.
+```
+tar -zcvf testdir1.tar.gz testdir1
+```
+Here,
+- - `-c` means creating archive.
+- - `-v` means displaying processed files.
+- - `-z` means using GZIP for compression.
+- - `-f` means specifying archive filename.
+
+![day5_15](Images/day5_15.png)
+
+2. Extracting `tar.gz` using command
+
+```
+mkdir extracted_gzip
+tar -zxvf testdir1.tar.gz -C extracted_gzip
+```
+
+![day5_16](Images/day5_16.png)
+
+![day5_17](Images/day5_17.png)
+
+### `zip` means archiving and compression together
+1. zip combines multiple files and directories into one archive and compresses them.
+
+```
+zip -r testdir2.zip testdir2
+mkdir extracted_zip
+unzip testdir2.zip -d extracted_zip
+```
+
+Here, `-d` specfifies the destination directory.
+
+![day5_18](Images/day5_18.png)
+
+
 
 ### sudo permission
 - sudoers, visudo, `root ALL=(ALL:ALL) ALL`, and make changes to `/etc/sudoers.d`
 - `sudo visudo` make changes to `/etc/sudoers.tmp` = `suryaraj ALL=(ALL:ALL) ALL`
 - `su - surya` and we can remote into from anywhere use any command, and gain permission as root.
-- To allow only possible command we can use `suryaraj ALL=(ALL:ALL) /usr/bin/apt`, which only use `apt` command. 
+- To allow only possible command we can use `surya ALL=(ALL:ALL) /usr/bin/apt`, which only use `apt` command. 
 - Now, we can't use `cat` command as root, because we only allowed `apt` command to be used.
 - All command but not this command, `suryaraj ALL=(ALL:ALL) ALL, !/usr/bin/apt`
 - we can make changes to `/etc/sudoers.d` by going in as root, and make a file and make alias such as `cat/etc/sudoers.d/customsudo`
