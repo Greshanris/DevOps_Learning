@@ -168,12 +168,11 @@ Here, `-d` specfifies the destination directory.
 ![day5_18](Images/day5_18.png)
 
 
-
 ### sudo permission
 - sudoers, visudo, `root ALL=(ALL:ALL) ALL`, and make changes to `/etc/sudoers.d`
 - `sudo visudo` make changes to `/etc/sudoers.tmp` = `suryaraj ALL=(ALL:ALL) ALL`
 - `su - surya` and we can remote into from anywhere use any command, and gain permission as root.
 - To allow only possible command we can use `surya ALL=(ALL:ALL) /usr/bin/apt`, which only use `apt` command. 
 - Now, we can't use `cat` command as root, because we only allowed `apt` command to be used.
-- All command but not this command, `suryaraj ALL=(ALL:ALL) ALL, !/usr/bin/apt`
+- All command but not this command, `surya ALL=(ALL:ALL) ALL, !/usr/bin/apt`
 - we can make changes to `/etc/sudoers.d` by going in as root, and make a file and make alias such as `cat/etc/sudoers.d/customsudo`

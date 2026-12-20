@@ -97,11 +97,45 @@ cd /root/shareddir
 
 ![day4_10](Images/day4_10.png)
 
+#### Let's work out the function of sticky notes
+1. First switch to root user on default user using command `su -i`.
+2. Then, make a shared directory, here `mkdir -p /srv/shareddir`
+3. Now, we assign the group `chown root:admin /srv/shareddir` but before we need to make the group called admin using command `groupadd admin`, and make some user `surya`, `pankaj`.
+4. Then, we need to set permissions such as `chmod 3775 /srv/shareddir` 
+   1. Here, `3` means Sticky Bit (1) + SGID (2)
+   2. `7`, means owner has `read, write and execute`.
+   3. `7`, means group has `read, write and execute`.
+   4. `5` means others has `read and execute`.
+   5. Here, we are also enabling **SGID** so that files and directories are created inside inherit the `admin` group.
+5. `ls -ld /srv/shareddir` will help in checking output with special characteristics such as `drwxrwsr-t root admin ... /srv/shareddir` 
+   1. `s` in the group permission position = `SGID`.
+   2. `t` in the other's execute posisiotn = `Sticky Bit`
+   3. `d` means directory
+   4. `rwx` means owner permission
+   5. `rws` means group permission + SGID
+   6. `r-t` means others + Sticky Bit
+6. Now, we just need to create a file as `Surya` using command `su - surya`.
+7. cd to the `/srv/shareddir`. and make a content to the file `echo "This file belongs to Surya` > surya.txt
+8. Then make a `surya_folder` using `mkdir surya_folder` command.
+9. Check the ownership using `ls -l`.
+10. Now, try deleting `surya's` files as Rabindra. `su - rabindra` and then `cd /srv/shareddir`, then `rm surya.txt` as well as `rmdir surya_folder`.
 
+![day4_11](Images/day4_11.png)
 
-### SUID
+### SUID bit
+
+- SUID-bit, setuid bit let's to run commands on the behalf of other users.
+- Special permission in Linux that allow an executable file to run with the **effective user ID (EUID) of the file's owner** rather than the user who executes it.
+- we need to understand in a way:
+  - Root owns a program
+  - Surya executes that program
+  - The program has SUID enabled
+
+1. `which ls` allows to know where the executable is located.
+2. `ls -l /usr/bin/ls` helps us to know the permissions, so the root is the file owner, file group, and owner has `rwx` permissions, `r-x` group permissions, `r-x` others permission.
+3. `sudo chmod u+s /usr/bin/ls` where s enable SUID
+4. `ls -l /usr/bin/ls` 
 
 ### SGID
 
-### Compressed, Archived, and Zipped
 
