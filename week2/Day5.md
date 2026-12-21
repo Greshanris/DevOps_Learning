@@ -176,3 +176,100 @@ Here, `-d` specfifies the destination directory.
 - Now, we can't use `cat` command as root, because we only allowed `apt` command to be used.
 - All command but not this command, `surya ALL=(ALL:ALL) ALL, !/usr/bin/apt`
 - we can make changes to `/etc/sudoers.d` by going in as root, and make a file and make alias such as `cat/etc/sudoers.d/customsudo`
+
+#### sudo
+It gives the power to a normal user to execute commands which are owned by the root user.
+
+1. `sudo -i` helps us changing from normal to root user.
+2. `visudo` helps on giving a normal user `sudo` privileges through `username ALL=(ALL) ALL`
+3. For instance, `rishav ALL=(ALL) NOPASSWD:/usr/sbin/useradd/,/usr/bin/passwd,!/usr/bin/fdisk`
+4. Let's check the users using `cat /etc/passwd` and go as root `sudo -i`
+
+![day5_19](Images/day5_19.png)
+
+
+##### NOPASSWD
+1. Syntax for not asking password is `Username ALL=(ALL) NOPASSWD: ALL`
+
+#### Safer way is adding entry in dir
+1. Go to root user from normal user using `su -`
+2. Change directory to `cd /etc/sudoers.d/`.
+3. Check the content of using `cat /etc/sudoers.d/customsudo`. It should be like this.
+```
+User_Alias TRUSTED=nawanit,rishav
+Cmnd_Alias LIMITED=/usr/sbin/useradd,/usr/bin/passwd
+TRUSTED ALL=ALL,!LIMITED
+```
+
+#### While for groups
+- `%groupName ALL=(ALL) NOPASSWD:ALL` 
+
+### To make it again clear
+
+```
+root ALL=(ALL:ALL) ALL
+```
+
+- The first field indicates the username that the rule will apply to (root).
+- First "ALL" indicates that this rule applies to all hosts.
+- Second "ALL" indicates that the root user can run commands as all users.
+- Third "ALL" indicates that the root user can run commands as all groups.
+- Fourth "ALL" indicates these rules apply to all commands.
+
+
+## Practice
+
+### Preparing lab environment
+1. First we should go as root `sudo -i`
+2. Then, we will create three users named `rishav`, `surya`, and `rabindra`. We will also create two groups named `developers`, and `sysadmins`.
+
+```
+groupadd developers
+groupadd sysadmins
+useradd -m -s /bin/bash rishav
+useradd -m -s /bin/bash surya
+useradd -m -s /bin/bash rabindra
+```
+
+![day5_20](Images/day5_20.png)
+
+3. Then, we added password for each user, using command `passwd username`. Although, using `useradd -m -s /bin/bash rishav` is low level, it helps us in learning by manually adding `sudo` privileges to users.
+
+![day5_21](Images/day5_21.png)
+
+4. Then, we will add users to the groups, like rishav and surya to `developers` and `sysadmins` to rabindra.
+
+```
+usermod -aG developers rishav
+usermod -aG developers surya
+usermod -aG sysadmins rabindra
+```
+
+![day5_22](Images/day5_22.png)
+
+5. We can verify it using command `id rishav`, `id surya`, and `id rabindra`.
+
+![day5_23](Images/day5_23.png)
+
+### Understanding sudo privileges
+1. First, we need to inspect the sudoers configurations using command `cat /etc/sudoers`
+
+![day5_24](Images/day5_24.png)
+
+2. Now, we can inspect sudo privileges using command `sudo -l`
+
+![day5_25](Images/day5_25.png)
+
+3. Now, we will switch users to `rishav` using command `su - rishav` and check whether the user could execute `sudo` command.
+
+```
+su - rishav
+sudo whoami
+```
+
+![day5_26](Images/day5_26.png)
+
+### Granting full sudo privileges using visudo
+1. First switching back to root using `sudo -i` from ubuntu user.
+2. Then, Opening the sudoers configuration using `visudo`.
+3. Then, adding `rishav ALL=(ALL:ALL) ALL`, and exiting.
