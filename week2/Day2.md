@@ -95,15 +95,44 @@ deb location-of-resources distribution component(s)
    3. **GROUP ID:** 0
    4. **Home DIR:** /root
    5. **SHELL:** /bin/bash
-2. **REGULAR**: System user
+2. **REGULAR**: 
    1. **Example:** rishav, vagrant
    2. **USER ID**: 1000 to 60000
    3. **GROUP ID:** 1000 to 60000
    4. **Home DIR:** /home/username
    5. **SHELL:** /bin/bash 
-3. **Service**
+3. **Service**: ftp, ssh, apache
+   1. **USER ID (ID)**: 1 to 999
+   2. **Group ID(GID)**: 1 to 999
+   3. **HOME DIR**: /var/ftp., etc.
+   4. **SHELL**: /sbin/nologin.
+
+### 3 types of users in linux.
+1. Superuser or root user
+   1. Super user or the root user is the most powerful user. It is the administrator.
+2. System user
+   1. System users are created by the software or application, e.g. when we install nginx, it creates user nginx, if we install docker, it creates user docker or group docker.
+3. Normal user
+   1. Normal users are the suers created by root user, only root has permission to create or remove the user.
+
+**Whenever a user is created in linux**
+- A home directory is created (/home/username)
+- A mailbox is created (/var/spool/mail)
+- unique UID & GID are given to user.
 
 ### Passwd file
-1. /etc/passwd
+1. /etc/passwd, and we can access the content using `cat /etc/passwd`.
+
+![day2_9](Images/day2_9.png)
+
 ```
-root@ubuntu-focal:/home
+ubuntu:x:1000:1000:rishav:/home/ubuntu:/bin/bash
+root:x:0:0:root:/root:/bin/bash
+```
+- `root` = name
+- `x` = link to password file i.e. /etc/shadow
+- `0 or 1` = UID (user id)
+- `0 or 1` = GID (group id)
+- `root or bin`= comment (brief information about user)
+- `/root or /bin` = home directory of the user.
+- `/bin/bash` or `/sbin/nologin` = shell
