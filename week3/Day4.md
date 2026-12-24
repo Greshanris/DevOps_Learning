@@ -5,25 +5,25 @@
 1. Previously, we made host-only network, which gives same ip to host as well as virtual machine which we defined earlier in Day 3.md of Week3.
 2. We also gave public network (bridged) to the internet.
 
-![](blob:vscode-webview://17uio02ji2rhni6ermrbvasevtldcamjrdhis308e05mnpdniup4/4cb751e2-9245-4cc6-ba69-eaa8792e4bdd)
+![day3_0](Images/day3_0.png)
 
-1. `vagrant reload` to reload vagrant file.
-2. `vagrant ssh` to ssh into it.
-3. We can sync folder as well while also disabling it as well.
+3. `vagrant reload` to reload vagrant file.
+4. `vagrant ssh` to ssh into it.
+5. We can sync folder as well while also disabling it as well.
 
-![](blob:vscode-webview://17uio02ji2rhni6ermrbvasevtldcamjrdhis308e05mnpdniup4/cf516d87-0462-4108-81f0-4e09efbc280a)
-![](blob:vscode-webview://17uio02ji2rhni6ermrbvasevtldcamjrdhis308e05mnpdniup4/0226d75a-f3cc-4b2e-a581-7b1701eb3a73)
+![day3_1](Images/day3_1.png)
 
+![day3_1](Images/day3_2.png)
 
-6. Now, the current directory folder is synced with `/vagrant` in the machine.
-7. `vagrant reload` reloads vm with changed VagrantConfiguration.
+1. Now, the current directory folder is synced with `/vagrant` in the machine.
+2. `vagrant reload` reloads vm with changed VagrantConfiguration.
 
-![](blob:vscode-webview://17uio02ji2rhni6ermrbvasevtldcamjrdhis308e05mnpdniup4/a43bc054-b289-44b0-af9f-b683c0e2868c)
+![day3_5](Images/day3_5.png)
 
 * `vagrant ssh`
-* If we provision machine with some script like&#x20;
+* If we provision machine with some script like.
 
-![](blob:vscode-webview://17uio02ji2rhni6ermrbvasevtldcamjrdhis308e05mnpdniup4/026da7d4-8a4f-4eb5-95c5-185a9abd1ba0)
+![day3_7](Images/day3_7.png)
 
 ```
 sudo apt update
@@ -31,9 +31,9 @@ sudo apt upgrade -y
 sudo apt install 
 ```
 
-Then, we should run \`vagrant reload —provision
+Then, we should run \`vagrant reload —provision`
 
-![](blob:vscode-webview://17uio02ji2rhni6ermrbvasevtldcamjrdhis308e05mnpdniup4/a27d799e-886e-43e6-9f8c-90e6eac22890)
+![day3_6](Images/day3_6.png)
 
 ## Multi-VM Vagrant file
 
@@ -45,7 +45,7 @@ A web server is software (running on a networked  computer) that listens for HTT
 
 1. Install `apache2` in the vm through provisioning.
 
-![](blob:vscode-webview://17uio02ji2rhni6ermrbvasevtldcamjrdhis308e05mnpdniup4/4de2978d-10dc-4e9a-9dc3-4f9f7f7c5f2d)
+![day3_8](Images/day3_8.png)
 
 ## Application Server vs Web Server
 
@@ -62,10 +62,11 @@ A web server is software (running on a networked  computer) that listens for HTT
    4. `mods-available/mods-enabled` module configs and their active symlinks
    5. `conf-available/conf-enabled` optional config snippets and their active symlinks
 
-`​`
+![day3_10](Images/day3_10.png)
 
-1. `curl localhost:80` sends gets request to the  localost getting whatever HTTP response it gets such as status line, response headers, and a response body.
-![](blob:vscode-webview://17uio02ji2rhni6ermrbvasevtldcamjrdhis308e05mnpdniup4/50d9c8b9-534d-4f98-bc57-20f185152cfc)
+3. `curl localhost:80` sends gets request to the  localost getting whatever HTTP response it gets such as status line, response headers, and a response body.
+
+![day3_9](Images/day3_9.png)
 
 *
 * All this because we made changes to the `/var/www/html/index.html`&#x20;
